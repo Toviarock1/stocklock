@@ -65,7 +65,7 @@ describe('useCountdown', () => {
   });
 
   it('cleans up interval on unmount', () => {
-    const clearIntervalSpy = vi.spyOn(global, 'clearInterval');
+    const clearIntervalSpy = vi.spyOn(globalThis, 'clearInterval');
     const expiresAt = new Date(Date.now() + 60000).toISOString();
     const { unmount } = renderHook(() => useCountdown(expiresAt));
 

@@ -9,7 +9,8 @@ import { ProductDetailPage } from '../ProductDetailPage';
 import { makeProduct, makeReservation, makeToken } from '../../test/factories';
 import type { ApiResponse } from '../../types';
 
-const BASE = 'http://localhost:5050/api/v1';
+import { API_BASE_URL } from '../../api/axios';
+const BASE = API_BASE_URL;
 
 /** Wraps ProductDetailPage with the :id Route so useParams works correctly */
 function renderProductDetail(id = 'prod-1') {

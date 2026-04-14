@@ -1,8 +1,9 @@
 import { http, HttpResponse } from 'msw';
 import { makeProduct, makeReservation, makeOrder, makeToken } from './factories';
 import type { ApiResponse, ProductsResponse } from '../types';
+import { API_BASE_URL } from '../api/axios';
 
-const BASE = 'http://localhost:5050/api/v1';
+const BASE = API_BASE_URL;
 
 export const handlers = [
   // GET /products

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { http, HttpResponse } from 'msw';
@@ -7,7 +7,8 @@ import { ReserveButton } from '../ReserveButton';
 import { server } from '../../test/server';
 import { makeProduct, makeReservation, makeToken } from '../../test/factories';
 
-const BASE = 'http://localhost:5050/api/v1';
+import { API_BASE_URL } from '../../api/axios';
+const BASE = API_BASE_URL;
 
 describe('ReserveButton', () => {
   describe('sold-out state', () => {

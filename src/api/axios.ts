@@ -1,7 +1,9 @@
 import axios from "axios";
 
+export const API_BASE_URL = "https://stocklock-backend-mxos.onrender.com/api/v1";
+
 const axiosInstance = axios.create({
-  baseURL: "https://stocklock-backend-mxos.onrender.com/api/v1",
+  baseURL: API_BASE_URL,
   headers: {
     "Content-Type": "application/json",
   },

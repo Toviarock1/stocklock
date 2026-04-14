@@ -9,7 +9,8 @@ import type { ReactNode } from 'react';
 import type { ApiResponse, ProductsResponse } from '../../types';
 import { makeProduct } from '../../test/factories';
 
-const BASE = 'http://localhost:5050/api/v1';
+import { API_BASE_URL } from '../../api/axios';
+const BASE = API_BASE_URL;
 
 function wrapper({ children }: { children: ReactNode }) {
   const client = createTestQueryClient();

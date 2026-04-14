@@ -4,12 +4,13 @@ import { http, HttpResponse } from 'msw';
 import toast from 'react-hot-toast';
 import { server } from '../../test/server';
 import { useReserve } from '../useReserve';
-import { renderWithProviders, createTestQueryClient } from '../../test/renderWithProviders';
+import { createTestQueryClient } from '../../test/renderWithProviders';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { ReservationProvider } from '../../context/ReservationContext';
 import { createElement, type ReactNode } from 'react';
 
-const BASE = 'http://localhost:5050/api/v1';
+import { API_BASE_URL } from '../../api/axios';
+const BASE = API_BASE_URL;
 
 function wrapper({ children }: { children: ReactNode }) {
   return createElement(

@@ -6,12 +6,8 @@ import { server } from '../../test/server';
 import { renderWithProviders } from '../../test/renderWithProviders';
 import { AuthPage } from '../AuthPage';
 
-const BASE = 'http://localhost:5050/api/v1';
-
-/** The form's submit button — avoids colliding with the Login/Register tab buttons */
-function getSubmitButton() {
-  return screen.getByRole('button', { name: /^(login|create account|logging in|creating account)$/i, hidden: false });
-}
+import { API_BASE_URL } from '../../api/axios';
+const BASE = API_BASE_URL;
 
 describe('AuthPage', () => {
   describe('toggle between modes', () => {

@@ -2,6 +2,8 @@
 
 A high-concurrency limited-stock product drop system frontend. Users browse live product listings, reserve items before they sell out, and complete checkout within a countdown window.
 
+**Live:** [https://stocklock.pxxl.click](https://stocklock.pxxl.click)
+
 ## Requirements
 
 - Node.js 18+
@@ -18,26 +20,26 @@ Open [http://localhost:5173](http://localhost:5173).
 
 ## Tech Stack
 
-| Concern | Library |
-|---|---|
-| Framework | React 18 + TypeScript (strict) |
-| Build tool | Vite |
-| Server state | @tanstack/react-query |
-| Routing | React Router v6 |
-| HTTP | Axios (JWT interceptor) |
-| Styling | Tailwind CSS v4 |
-| Toasts | react-hot-toast |
-| Testing | Vitest + React Testing Library + MSW |
+| Concern      | Library                              |
+| ------------ | ------------------------------------ |
+| Framework    | React 18 + TypeScript (strict)       |
+| Build tool   | Vite                                 |
+| Server state | @tanstack/react-query                |
+| Routing      | React Router v6                      |
+| HTTP         | Axios (JWT interceptor)              |
+| Styling      | Tailwind CSS v4                      |
+| Toasts       | react-hot-toast                      |
+| Testing      | Vitest + React Testing Library + MSW |
 
 ## Scripts
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start development server |
-| `npm run build` | Type-check and build for production |
-| `npm test` | Run test suite (single pass) |
-| `npm run test:watch` | Run tests in watch mode |
-| `npm run test:coverage` | Run tests with coverage report |
+| Command                 | Description                         |
+| ----------------------- | ----------------------------------- |
+| `npm run dev`           | Start development server            |
+| `npm run build`         | Type-check and build for production |
+| `npm test`              | Run test suite (single pass)        |
+| `npm run test:watch`    | Run tests in watch mode             |
+| `npm run test:coverage` | Run tests with coverage report      |
 
 ## Project Structure
 
@@ -82,24 +84,28 @@ src/
 ## Pages
 
 ### `/` — Drop Page
+
 Live product grid that refreshes every 5 seconds. Includes a search bar and an in-stock filter. Clicking Reserve without being logged in redirects to `/auth`.
 
 ### `/product/:id` — Product Detail
+
 Full product information with stock count. After a successful reserve, the countdown timer replaces the Reserve button. When the timer hits zero the reservation is cleared and the Reserve button reappears.
 
 ### `/auth` — Authentication
+
 Toggles between Login and Register. On success the JWT is stored in `localStorage` and the user is redirected to their previous page. Field-level validation errors from the API are shown inline.
 
 ### `/my-reservation` — Active Reservation
+
 Shows the current PENDING reservation (if any) with a live countdown to `expiresAt`. Clicking **Complete Checkout** calls the checkout endpoint and displays the confirmed order. If the timer reaches zero the page shows "Your reservation expired".
 
 ## State Management
 
-| State | Mechanism |
-|---|---|
-| Products / reservation results | React Query (server state) |
-| Auth (token + user) | `AuthContext` + `localStorage` |
-| Active reservation | `ReservationContext` + `localStorage` |
+| State                          | Mechanism                             |
+| ------------------------------ | ------------------------------------- |
+| Products / reservation results | React Query (server state)            |
+| Auth (token + user)            | `AuthContext` + `localStorage`        |
+| Active reservation             | `ReservationContext` + `localStorage` |
 
 No Redux or Zustand. Context is only used for auth and the single active reservation — everything else is React Query.
 
@@ -122,16 +128,16 @@ The Axios interceptor in `src/api/axios.ts` reads `localStorage.getItem('token')
 
 ## Error Handling
 
-| Scenario | Behaviour |
-|---|---|
-| 409 race condition on reserve | Toast: "Conflict — please try again" |
-| 429 rate limit | Toast: "Too many attempts — slow down" |
-| Network error | Toast: "Network error — check your connection" |
-| Unauthenticated reserve click | Redirect to `/auth` with return path in state |
-| Sold out product | Reserve button disabled, labelled "Sold Out" |
+| Scenario                       | Behaviour                                              |
+| ------------------------------ | ------------------------------------------------------ |
+| 409 race condition on reserve  | Toast: "Conflict — please try again"                   |
+| 429 rate limit                 | Toast: "Too many attempts — slow down"                 |
+| Network error                  | Toast: "Network error — check your connection"         |
+| Unauthenticated reserve click  | Redirect to `/auth` with return path in state          |
+| Sold out product               | Reserve button disabled, labelled "Sold Out"           |
 | Already has active reservation | Reserve button disabled, labelled "Active Reservation" |
-| Reservation timer hits 0 | "Your reservation expired" message, state cleared |
-| Stock drops to 0 while viewing | Next 5-second poll updates the UI |
+| Reservation timer hits 0       | "Your reservation expired" message, state cleared      |
+| Stock drops to 0 while viewing | Next 5-second poll updates the UI                      |
 
 ## Authentication
 
@@ -155,18 +161,18 @@ npm test
 
 ### Coverage map
 
-| Area | Test file |
-|---|---|
-| `useCountdown` hook | `hooks/__tests__/useCountdown.test.ts` |
-| `useProducts` hook (5s refetch) | `hooks/__tests__/useProducts.test.tsx` |
-| `useReserve` hook (toast errors) | `hooks/__tests__/useReserve.test.tsx` |
-| `AuthContext` (persist / logout) | `context/__tests__/AuthContext.test.tsx` |
-| `ReservationContext` | `context/__tests__/ReservationContext.test.tsx` |
-| `StockBadge` component | `components/__tests__/StockBadge.test.tsx` |
-| `CountdownTimer` component | `components/__tests__/CountdownTimer.test.tsx` |
-| `ReserveButton` component | `components/__tests__/ReserveButton.test.tsx` |
-| `ProductCard` component | `components/__tests__/ProductCard.test.tsx` |
-| Drop page | `pages/__tests__/DropPage.test.tsx` |
-| Auth page | `pages/__tests__/AuthPage.test.tsx` |
-| Product detail page | `pages/__tests__/ProductDetailPage.test.tsx` |
-| My Reservation page | `pages/__tests__/MyReservationPage.test.tsx` |
+| Area                             | Test file                                       |
+| -------------------------------- | ----------------------------------------------- |
+| `useCountdown` hook              | `hooks/__tests__/useCountdown.test.ts`          |
+| `useProducts` hook (5s refetch)  | `hooks/__tests__/useProducts.test.tsx`          |
+| `useReserve` hook (toast errors) | `hooks/__tests__/useReserve.test.tsx`           |
+| `AuthContext` (persist / logout) | `context/__tests__/AuthContext.test.tsx`        |
+| `ReservationContext`             | `context/__tests__/ReservationContext.test.tsx` |
+| `StockBadge` component           | `components/__tests__/StockBadge.test.tsx`      |
+| `CountdownTimer` component       | `components/__tests__/CountdownTimer.test.tsx`  |
+| `ReserveButton` component        | `components/__tests__/ReserveButton.test.tsx`   |
+| `ProductCard` component          | `components/__tests__/ProductCard.test.tsx`     |
+| Drop page                        | `pages/__tests__/DropPage.test.tsx`             |
+| Auth page                        | `pages/__tests__/AuthPage.test.tsx`             |
+| Product detail page              | `pages/__tests__/ProductDetailPage.test.tsx`    |
+| My Reservation page              | `pages/__tests__/MyReservationPage.test.tsx`    |
